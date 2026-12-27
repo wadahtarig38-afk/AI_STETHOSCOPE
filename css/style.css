@@ -1,0 +1,60 @@
+:root { --bg: #061226; --panel: #0b1d39; --line: #1c3d66; --cyan: #25d9ff; --text: #e3efff; --muted: #8fa8c8; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 13px/1.45 "Segoe UI", system-ui, sans-serif; overflow: hidden; }
+#app { display: grid; height: 100vh; height: 100dvh; grid-template: "head head head" auto "left view right" 1fr "foot foot foot" auto / 250px 1fr 300px; }
+#app.no-explorer { grid-template-columns: 0 1fr 300px; }
+#app.no-explorer #explorer { display: none; }
+header { grid-area: head; display: flex; gap: 8px; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--line); background: var(--panel); }
+h1 { font-size: 16px; margin: 0; flex: 1; }
+h1 span { color: var(--cyan); font-weight: 400; }
+button, input[type=search] { font: inherit; color: var(--text); background: #102a4f; border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; }
+button { cursor: pointer; }
+button:hover, button:focus-visible { border-color: var(--cyan); }
+button.on, button.primary { background: #0c5f7d; border-color: var(--cyan); }
+aside { background: var(--panel); overflow: auto; padding: 10px; min-height: 0; }
+#explorer { grid-area: left; border-right: 1px solid var(--line); }
+#info { grid-area: right; border-left: 1px solid var(--line); }
+#info .close { display: none; float: right; }
+#search { width: 100%; }
+.pair { display: flex; gap: 6px; margin: 8px 0; }
+.pair button { flex: 1; }
+summary { cursor: pointer; color: var(--cyan); padding: 6px 0; }
+.row { display: flex; align-items: center; gap: 6px; padding-left: 12px; }
+.row .name { flex: 1; text-align: left; background: none; border-color: transparent; padding: 3px 6px; }
+.row.selected .name { background: #0c5f7d; border-color: var(--cyan); }
+input[type=checkbox], input[type=range] { accent-color: var(--cyan); }
+h2 { font-size: 17px; margin: 4px 0 8px; }
+h3 { font-size: 11px; color: var(--cyan); margin: 12px 0 2px; text-transform: uppercase; letter-spacing: .06em; }
+p { margin: 0; }
+small, .hint { color: var(--muted); }
+main { grid-area: view; position: relative; min-height: 0; min-width: 0; overflow: hidden; background: radial-gradient(circle at 50% 40%, #153663, var(--bg) 75%); }
+#viewport { position: absolute; inset: 0; }
+#viewport canvas { display: block; touch-action: none; }
+.label-layer { position: absolute; inset: 0; pointer-events: none; }
+.tag { padding: 1px 6px; font-size: 11px; white-space: nowrap; background: #061226d0; border: 1px solid var(--cyan); border-radius: 4px; }
+#loading { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 30px; }
+.float { position: absolute; left: 8px; right: 8px; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; pointer-events: none; }
+.float button { pointer-events: auto; }
+#inspectBar { top: 8px; }
+#tools { bottom: 8px; }
+#principle { position: absolute; left: 8px; bottom: 50px; width: min(580px, calc(100% - 16px)); max-height: 65%; overflow: auto; padding: 10px; background: #071731ee; border: 1px solid var(--cyan); border-radius: 10px; }
+#principle canvas { width: 100%; height: 90px; background: #030b18; margin-top: 8px; }
+#stageList { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+#stageList button { padding: 2px 8px; }
+.badge { color: #ffd23f; font-size: 11px; }
+footer { grid-area: foot; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; padding: 8px; background: var(--panel); border-top: 1px solid var(--line); }
+footer label { display: flex; align-items: center; gap: 6px; }
+
+@media (max-width: 900px) {
+  #app, #app.no-explorer { grid-template: "head" auto "view" 1fr "foot" auto / 1fr; }
+  h1 { font-size: 13px; }
+  h1 span { display: none; }
+  footer { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; }
+  footer > * { flex: none; }
+  #explorer, #info, #app.no-explorer #explorer { display: none; position: fixed; z-index: 5; }
+  #app.show-explorer #explorer { display: block; inset: 50px 20% 55px 0; }
+  #info.open { display: block; left: 0; right: 0; bottom: 55px; max-height: 40%; border-top: 1px solid var(--cyan); }
+  #info .close { display: block; }
+  #tools { bottom: auto; top: 48px; }
+}

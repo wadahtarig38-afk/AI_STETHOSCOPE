@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Digital Stethoscope Lab</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+      "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js"
+    }
+  }
+  </script>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>AI Digital Stethoscope <span>Engineering Lab</span></h1>
+    <button data-action="explorer">Component Explorer</button>
+    <button data-action="fullscreen">Full Screen</button>
+  </header>
+
+  <aside id="explorer">
+    <input id="search" type="search" placeholder="Search parts">
+    <div class="pair">
+      <button data-action="showAll">Show All Parts</button>
+      <button data-action="hideAll">Hide All Parts</button>
+    </div>
+    <div id="tree"></div>
+  </aside>
+
+  <main>
+    <div id="viewport"></div>
+    <div id="loading">Loading 3D engine…</div>
+
+    <div id="inspectBar" class="float" hidden>
+      <button data-insp="front">Front cover</button>
+      <button data-insp="back">Back cover</button>
+      <button data-insp="wires">Wires</button>
+      <button data-insp="only">Electronics only</button>
+      <button data-insp="layers">Separate layers</button>
+    </div>
+
+    <div id="tools" class="float" hidden>
+      <button data-action="focus">Focus on Component</button>
+      <button data-action="isolate">Isolate</button>
+      <button data-action="hide">Hide</button>
+      <button data-action="move">Move</button>
+      <button data-action="rotate">Rotate</button>
+      <button data-action="done">Done</button>
+      <button data-action="restore">Restore</button>
+    </div>
+
+    <section id="principle" hidden>
+      <div class="badge">Illustrative simulation, not hardware measurements</div>
+      <h2 id="stageTitle"></h2>
+      <p id="stageText"></p>
+      <canvas width="560" height="90"></canvas>
+      <div id="stageList"></div>
+      <div class="pair">
+        <button id="prev">Previous</button>
+        <button id="play">Play all</button>
+        <button id="next">Next</button>
+      </div>
+    </section>
+  </main>
+
+  <aside id="info">
+    <button class="close" data-action="closeInfo">Close</button>
+    <div id="infoBody"></div>
+  </aside>
+
+  <footer>
+    <button class="primary" data-action="explode">Exploded View</button>
+    <button class="primary" data-action="assemble">Assemble</button>
+    <label>Separation <input id="slider" type="range" min="0" max="100" value="0"></label>
+    <button data-action="inspect">Internal Inspection</button>
+    <button data-action="principle">Working Principle</button>
+    <button data-action="zoomIn">Zoom In</button>
+    <button data-action="zoomOut">Zoom Out</button>
+    <button data-action="reset">Reset Camera</button>
+    <button data-action="front">Front View</button>
+    <button data-action="back">Back View</button>
+    <button data-action="top">Top View</button>
+    <button data-action="bottom">Bottom View</button>
+    <button data-action="spin">Rotate 360°</button>
+    <button data-action="pan">Pan</button>
+    <button data-action="labels" class="on">Labels</button>
+  </footer>
+</div>
+<script type="module" src="js/main.js"></script>
+<script>
+  setTimeout(function () {
+    if (!window.__booted) document.getElementById('loading').textContent =
+      'The 3D engine did not start. Use Live Server (not a double-click), check the internet connection, then see the browser console (F12).';
+  }, 8000);
+</script>
+</body>
+</html>
